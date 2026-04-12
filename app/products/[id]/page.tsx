@@ -21,6 +21,7 @@ const MOCK_PRODUCT: Product = {
     'https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=1200',
     'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=1200'
   ],
+  image_url: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200',
   variants: {
     colors: ['Black', 'Brown', 'Navy'],
     sizes: ['One Size']
