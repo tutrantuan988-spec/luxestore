@@ -8,7 +8,7 @@ export async function GET(request: Request) {
     const sort = searchParams.get('sort')
     const featured = searchParams.get('featured')
     
-    const supabase = createClient()
+    const supabase = await createClient()
     let query = supabase.from('products').select('*')
     
     // Filter by category
