@@ -1,11 +1,17 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 
+type RouteContext = {
+  params: Promise<{ id: string }>
+}
+
 export async function GET(
   request: Request,
-  context: { params: Promise<{ id: string }> }
+  context: RouteContext
 ) {
-  const { id } = await context.params
+  const params = await context.params
+  const { id } = params
+  
   try {
     const supabase = createClient()
     const { data, error } = await supabase
