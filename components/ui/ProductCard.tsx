@@ -23,8 +23,8 @@ export default function ProductCard({ product }: ProductCardProps) {
       id: product.id,
       name: product.name,
       price: product.price,
-      image: product.images[0],
-      variant: product.variants.colors?.[0] || ''
+      image: product.image_url || product.images?.[0] || '/placeholder.jpg',
+      variant: product.variants?.colors?.[0] || ''
     })
     showToast(`${product.name} added to cart!`, 'success', 2000)
   }
@@ -41,7 +41,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Image Container */}
       <div className="relative aspect-[3/4] overflow-hidden bg-gray-100">
         <Image
-          src={product.images[0] || '/placeholder.jpg'}
+          src={product.image_url || product.images?.[0] || '/placeholder.jpg'}
           alt={product.name}
           fill
           className={`object-cover transition-transform duration-500 ${

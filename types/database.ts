@@ -5,14 +5,17 @@ export interface Product {
   name: string
   description: string | null
   price: number
-  compare_at_price: number | null
+  compare_at_price?: number | null
   category: string
-  images: string[]
-  variants: Record<string, any>
+  image_url: string
+  images?: string[]
+  variants?: Record<string, any>
   stock: number
   featured: boolean
+  rating?: number
+  reviews_count?: number
   created_at: string
-  updated_at: string
+  updated_at?: string
 }
 
 export interface Order {

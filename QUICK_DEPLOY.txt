@@ -1,0 +1,45 @@
+===========================================
+🚀 LUXESTORE - QUICK DEPLOY COMMANDS
+===========================================
+
+BƯỚC 1: TẠO GITHUB REPO
+------------------------
+1. Vào: https://github.com
+2. Click "New"
+3. Repository name: luxestore
+4. Public
+5. KHÔNG check "Add README"
+6. Click "Create repository"
+7. Copy URL: https://github.com/YOUR_USERNAME/luxestore.git
+
+
+BƯỚC 2: PUSH CODE
+------------------
+cd luxestore
+
+git remote set-url origin https://github.com/YOUR_USERNAME/luxestore.git
+git branch -M main
+git push -u origin main
+
+
+BƯỚC 3: DEPLOY VERCEL
+----------------------
+1. Vào: https://vercel.com
+2. Login with GitHub
+3. Click "Add New..." → "Project"
+4. Import "luxestore"
+5. Click "Deploy"
+6. Đợi 2-3 phút
+7. XONG! 🎉
+
+
+URL WEBSITE: https://luxestore-xxx.vercel.app
+
+===========================================
+
+SAU KHI DEPLOY XONG:
+- Share URL với stakeholders
+- Collect feedback
+- Bắt đầu Phase 6
+
+===========================================
