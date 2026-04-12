@@ -63,13 +63,24 @@ export default function Home() {
               </div>
 
               {/* Phase 4 */}
+              <div className="bg-off-white p-6 border-l-4 border-gold">
+                <h3 className="text-2xl font-semibold mb-2">🔄 Phase 4: Testing & Polish (In Progress)</h3>
+                <ul className="text-gray-700 space-y-1">
+                  <li>• ✅ Performance optimization (AVIF/WebP, lazy loading)</li>
+                  <li>• ✅ TypeScript (zero errors)</li>
+                  <li>• ⏳ Cross-browser testing</li>
+                  <li>• ⏳ Accessibility audit</li>
+                </ul>
+              </div>
+
+              {/* Phase 5 */}
               <div className="bg-gray-100 p-6 border-l-4 border-gray-300">
-                <h3 className="text-2xl font-semibold mb-2 text-gray-500">⏳ Phase 4: Testing & Polish (Next)</h3>
+                <h3 className="text-2xl font-semibold mb-2 text-gray-500">⏳ Phase 5: Deployment (Next)</h3>
                 <ul className="text-gray-500 space-y-1">
-                  <li>• Cross-browser testing</li>
-                  <li>• Mobile responsiveness</li>
-                  <li>• Performance optimization</li>
-                  <li>• Accessibility audit</li>
+                  <li>• Deploy to Vercel</li>
+                  <li>• Configure environment variables</li>
+                  <li>• Test live site</li>
+                  <li>• Monitor performance</li>
                 </ul>
               </div>
             </div>
