@@ -15,19 +15,21 @@ const MOCK_PRODUCT: Product = {
   price: 299.00,
   compare_at_price: 399.00,
   category: 'Watches',
+  image_url: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200',
   images: [
     'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200',
     'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=1200',
     'https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=1200',
     'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=1200'
   ],
-  image_url: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=1200',
   variants: {
     colors: ['Black', 'Brown', 'Navy'],
     sizes: ['One Size']
   },
   stock: 50,
   featured: true,
+  rating: 4.8,
+  reviews_count: 127,
   created_at: new Date().toISOString(),
   updated_at: new Date().toISOString()
 }
