@@ -73,11 +73,11 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   const product = MOCK_PRODUCT
 
   const handlePrevImage = () => {
-    setCurrentImageIndex((prev) => (prev === 0 ? product.images.length - 1 : prev - 1))
+    setCurrentImageIndex((prev) => (prev === 0 ? (product.images?.length || 1) - 1 : prev - 1))
   }
 
   const handleNextImage = () => {
-    setCurrentImageIndex((prev) => (prev === product.images.length - 1 ? 0 : prev + 1))
+    setCurrentImageIndex((prev) => (prev === (product.images?.length || 1) - 1 ? 0 : prev + 1))
   }
 
   const handleAddToCart = () => {
@@ -85,7 +85,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
       id: product.id,
       name: product.name,
       price: product.price,
-      image: product.images[0],
+      image: product.images?.[0] || product.image_url || '',
       quantity: quantity,
       variant: selectedColor
     })
@@ -120,7 +120,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             {/* Main Image */}
             <div className="relative aspect-square bg-off-white mb-4 overflow-hidden group">
               <Image
-                src={product.images[currentImageIndex]}
+                src={product.images?.[currentImageIndex] || product.image_url || ''}
                 alt={product.name}
                 fill
                 className="object-cover"
@@ -128,7 +128,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
               />
               
               {/* Navigation Arrows */}
-              {product.images.length > 1 && (
+              {(product.images?.length || 0) > 1 && (
                 <>
                   <button
                     onClick={handlePrevImage}
@@ -157,7 +157,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
 
             {/* Thumbnails */}
             <div className="grid grid-cols-4 gap-4">
-              {product.images.map((image, index) => (
+              {product.images?.map((image, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentImageIndex(index)}
@@ -213,7 +213,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             </p>
 
             {/* Color Selector */}
-            {product.variants.colors && product.variants.colors.length > 0 && (
+            {product.variants?.colors && product.variants.colors.length > 0 && (
               <div className="mb-6">
                 <label className="block text-sm font-semibold uppercase tracking-wider mb-3">
                   Color: {selectedColor}
