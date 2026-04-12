@@ -23,6 +23,7 @@ export default function DemoPage() {
     compare_at_price: 399.00,
     category: 'Watches',
     images: ['https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800'],
+    image_url: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800',
     variants: {},
     stock: 50,
     featured: true,
