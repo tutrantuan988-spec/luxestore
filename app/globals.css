@@ -4,9 +4,9 @@
 
 :root {
   /* Colors - Luxury Palette */
-  --color-black: #000000;
-  --color-white: #FFFFFF;
-  --color-gold: #D4AF37;
+  --color-black: #0A0A0A;
+  --color-white: #FAFAFA;
+  --color-gold: #C9A84C;
   --color-charcoal: #1A1A1A;
   --color-off-white: #FAFAFA;
   
@@ -28,12 +28,11 @@
 
 @theme inline {
   /* Color Palette */
-  --color-black: #000000;
-  --color-white: #FFFFFF;
-  --color-gold: #D4AF37;
+  --color-black: #0A0A0A;
+  --color-white: #FAFAFA;
+  --color-gold: #C9A84C;
   --color-charcoal: #1A1A1A;
   --color-off-white: #FAFAFA;
-  
   --color-gray-100: #F5F5F5;
   --color-gray-300: #D1D1D1;
   --color-gray-700: #404040;
