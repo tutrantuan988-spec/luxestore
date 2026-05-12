@@ -2,6 +2,7 @@
 
 import { useState, use } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { ChevronLeft, ChevronRight, Minus, Plus, Star, Truck, RefreshCw, Shield } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import { useCartStore } from '@/store/cart'
@@ -62,16 +63,16 @@ const MOCK_REVIEWS = [
 ]
 
 export default function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const resolvedParams = use(params)
+  use(params)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [selectedColor, setSelectedColor] = useState('Black')
   const [quantity, setQuantity] = useState(1)
   const [activeAccordion, setActiveAccordion] = useState<string | null>('details')
-  
+
   const addItem = useCartStore((state) => state.addItem)
   const [addedToCart, setAddedToCart] = useState(false)
 
-  // In real app, fetch product by resolvedParams.id
+  // In real app, fetch product by params id
   const product = MOCK_PRODUCT
 
   const handlePrevImage = () => {
@@ -106,9 +107,9 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
       {/* Breadcrumb */}
       <div className="container mx-auto px-6 py-6">
         <nav className="text-sm text-gray-600">
-          <a href="/" className="hover:text-gold">Home</a>
+          <Link href="/" className="hover:text-gold">Home</Link>
           <span className="mx-2">/</span>
-          <a href="/products" className="hover:text-gold">Products</a>
+          <Link href="/products" className="hover:text-gold">Products</Link>
           <span className="mx-2">/</span>
           <span className="text-black">{product.name}</span>
         </nav>

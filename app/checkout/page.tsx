@@ -7,10 +7,15 @@ import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import { useCartStore } from '@/store/cart'
 
+function generateOrderNumber() {
+  return Math.random().toString(36).slice(2, 11).toUpperCase()
+}
+
 export default function CheckoutPage() {
   const { items, getTotal, clearCart } = useCartStore()
   const [isProcessing, setIsProcessing] = useState(false)
   const [orderComplete, setOrderComplete] = useState(false)
+  const [orderNumber, setOrderNumber] = useState<string | null>(null)
 
   const subtotal = getTotal()
   const shipping = subtotal >= 100 ? 0 : 10
@@ -45,6 +50,7 @@ export default function CheckoutPage() {
     // Simulate payment processing
     await new Promise(resolve => setTimeout(resolve, 2000))
 
+    setOrderNumber(generateOrderNumber())
     setIsProcessing(false)
     setOrderComplete(true)
     clearCart()
@@ -75,11 +81,11 @@ export default function CheckoutPage() {
           </div>
           <h1 className="text-4xl font-bold mb-4">Order Confirmed!</h1>
           <p className="text-xl text-gray-600 mb-8">
-            Thank you for your purchase. We've sent a confirmation email to {formData.email}
+            Thank you for your purchase. We&apos;ve sent a confirmation email to {formData.email}
           </p>
           <div className="bg-off-white p-6 mb-8">
             <p className="text-sm text-gray-600 mb-2">Order Number</p>
-            <p className="text-2xl font-bold">#LUX-{Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
+            <p className="text-2xl font-bold">#LUX-{orderNumber}</p>
           </div>
           <div className="flex gap-4 justify-center">
             <Button variant="primary" onClick={() => window.location.href = '/'}>

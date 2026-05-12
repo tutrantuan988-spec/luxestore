@@ -1,5 +1,10 @@
 // Database Types for LuxeStore
 
+export interface ProductVariants {
+  colors?: string[]
+  sizes?: string[]
+}
+
 export interface Product {
   id: string
   name: string
@@ -9,7 +14,7 @@ export interface Product {
   category: string
   image_url: string
   images?: string[]
-  variants?: Record<string, any>
+  variants?: ProductVariants
   stock: number
   featured: boolean
   rating?: number

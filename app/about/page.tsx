@@ -20,9 +20,9 @@ export default function AboutPage() {
             <div>
               <h2 className="text-3xl font-bold mb-4">Our Story</h2>
               <p className="text-gray-700 text-lg leading-relaxed">
-                LuxeStore was founded with a simple mission: to bring the world's finest luxury products 
-                to discerning customers who appreciate quality, design, and craftsmanship. We believe that 
-                luxury is not just about price—it's about the experience, the attention to detail, and the 
+                LuxeStore was founded with a simple mission: to bring the world&apos;s finest luxury products
+                to discerning customers who appreciate quality, design, and craftsmanship. We believe that
+                luxury is not just about price—it&apos;s about the experience, the attention to detail, and the
                 story behind each piece.
               </p>
             </div>
