@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react'
 import ProductCard from './ui/ProductCard'
 import Select from './ui/Select'
-import { createClient } from '@/lib/supabase/client'
 import type { Product } from '@/types/database'
 
 interface ProductGridProps {
@@ -28,17 +27,11 @@ export default function ProductGrid({ initialProducts }: ProductGridProps) {
   async function fetchProducts() {
     setLoading(true)
     try {
-      const supabase = createClient()
-      const { data, error } = await supabase
-        .from('products')
-        .select('*')
-        .order('created_at', { ascending: false })
-      
-      if (error) throw error
-      if (data) {
-        setProducts(data)
-        setIsInitialLoad(false)
-      }
+      const res = await fetch('/api/products?sort=newest')
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`)
+      const data: Product[] = await res.json()
+      setProducts(data)
+      setIsInitialLoad(false)
     } catch (error) {
       console.error('Error fetching products:', error)
     } finally {
